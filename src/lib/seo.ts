@@ -1,14 +1,12 @@
 // SEO configuration and helpers
-// Centralized SEO settings used across the application
+// Centralized SEO settings compatible with Next.js static export & GitHub Pages
 
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/config";
 import { i18n } from "@/i18n/config";
+import { SITE_URL, withBasePath } from "@/lib/site";
 
-// Base URL for the site — update in .env for production (trailing slashes stripped)
-const rawSiteUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
-const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
-const SITE_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Amir App";
+const SITE_NAME = process.env.NEXT_PUBLIC_APP_NAME?.trim() || "Frogo URL Ads";
 
 export const seoConfig = {
   siteUrl: SITE_URL,
@@ -60,9 +58,9 @@ export function generateOgMetadata({
     url: `${seoConfig.siteUrl}${cleanPath === "/" ? "" : cleanPath}`,
     images: images ?? [
       {
-        url: `${seoConfig.siteUrl}/og-image.png`,
-        width: 1200,
-        height: 630,
+        url: `${seoConfig.siteUrl}/icon-512x512.png`,
+        width: 512,
+        height: 512,
         alt: title,
       },
     ],
@@ -85,7 +83,7 @@ export function generateTwitterMetadata({
     card: "summary_large_image",
     title,
     description,
-    images: images ?? [`${seoConfig.siteUrl}/og-image.png`],
+    images: images ?? [`${seoConfig.siteUrl}/icon-512x512.png`],
   };
 }
 
@@ -99,14 +97,6 @@ export function generateWebsiteJsonLd(locale: Locale): Record<string, unknown> {
     name: seoConfig.siteName,
     url: seoConfig.siteUrl,
     inLanguage: locale === "id" ? "id-ID" : "en-US",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${seoConfig.siteUrl}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -120,6 +110,33 @@ export function generateOrganizationJsonLd(): Record<string, unknown> {
     name: seoConfig.siteName,
     url: seoConfig.siteUrl,
     logo: `${seoConfig.siteUrl}/icon-512x512.svg`,
+    sameAs: [
+      "https://github.com/amirisback/frogo-url-ads",
+      "https://github.com/amirisback/frogo-url-ads-android",
+      "https://github.com/amirisback/frogo-url-ads-ios",
+      "https://github.com/amirisback/frogo-url-ads-unity",
+    ],
+  };
+}
+
+/**
+ * Generate JSON-LD structured data for the SDK suite
+ */
+export function generateSoftwareSuiteJsonLd(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Frogo URL Ads",
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Android, iOS, Unity",
+    softwareVersion: "1.0.0",
+    license: "https://www.apache.org/licenses/LICENSE-2.0",
+    url: seoConfig.siteUrl,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
   };
 }
 
@@ -162,13 +179,33 @@ export function generatePageSeo({
         },
     icons: {
       icon: [
-        { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
-        { url: "/icon-512x512.png", sizes: "512x512", type: "image/png" },
-        { url: "/icon-192x192.svg", sizes: "192x192", type: "image/svg+xml" },
-        { url: "/icon-512x512.svg", sizes: "512x512", type: "image/svg+xml" },
+        {
+          url: withBasePath("/icon-192x192.png"),
+          sizes: "192x192",
+          type: "image/png",
+        },
+        {
+          url: withBasePath("/icon-512x512.png"),
+          sizes: "512x512",
+          type: "image/png",
+        },
+        {
+          url: withBasePath("/icon-192x192.svg"),
+          sizes: "192x192",
+          type: "image/svg+xml",
+        },
+        {
+          url: withBasePath("/icon-512x512.svg"),
+          sizes: "512x512",
+          type: "image/svg+xml",
+        },
       ],
       apple: [
-        { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
+        {
+          url: withBasePath("/icon-192x192.png"),
+          sizes: "192x192",
+          type: "image/png",
+        },
       ],
     },
     alternates: generateAlternates(pathname),

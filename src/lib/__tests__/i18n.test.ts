@@ -18,7 +18,13 @@ describe("i18n & Dictionary Loader", () => {
       expect(dict.home).toBeDefined();
       expect(dict.metadata).toBeDefined();
       expect(dict.theme).toBeDefined();
-      expect(dict.demo).toBeDefined();
+      expect(dict.nav).toBeDefined();
+      expect(dict.docs).toBeDefined();
+      expect(dict.formats).toBeDefined();
+      expect(dict.platforms).toBeDefined();
+      expect(dict.privacy).toBeDefined();
+      expect(dict.footer).toBeDefined();
+      expect(dict.error).toBeDefined();
     }
   });
 

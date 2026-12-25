@@ -1,34 +1,38 @@
 import type { MetadataRoute } from "next";
+import { withBasePath } from "@/lib/site";
+
+export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Amir App",
-    short_name: "AmirApp",
-    description: "Amir App Progressive Web App",
-    start_url: "/",
+    name: "Frogo URL Ads",
+    short_name: "FrogoAds",
+    description:
+      "SDK iklan interstitial berbasis URL tanpa pelacakan untuk Android, iOS, dan Unity.",
+    start_url: withBasePath("/"),
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#000000",
+    theme_color: "#1a73e8",
     icons: [
       {
-        src: "/icon-192x192.png",
+        src: withBasePath("/icon-192x192.png"),
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/icon-512x512.png",
+        src: withBasePath("/icon-512x512.png"),
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
       },
       {
-        src: "/icon-192x192.svg",
+        src: withBasePath("/icon-192x192.svg"),
         sizes: "192x192",
         type: "image/svg+xml",
       },
       {
-        src: "/icon-512x512.svg",
+        src: withBasePath("/icon-512x512.svg"),
         sizes: "512x512",
         type: "image/svg+xml",
       },

@@ -1,16 +1,23 @@
 import type { MetadataRoute } from "next";
 import { seoConfig } from "@/lib/seo";
 
-// Add all your static routes here
-const staticRoutes = [
-  "", // Homepage
+export const dynamic = "force-static";
+
+const STATIC_ROUTES = [
+  { path: "/", priority: 1, changeFrequency: "weekly" as const },
+  { path: "/docs/", priority: 0.9, changeFrequency: "weekly" as const },
+  { path: "/formats/", priority: 0.8, changeFrequency: "monthly" as const },
+  { path: "/platforms/", priority: 0.8, changeFrequency: "monthly" as const },
+  { path: "/privacy/", priority: 0.7, changeFrequency: "monthly" as const },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return staticRoutes.map((route) => ({
-    url: `${seoConfig.siteUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === "" ? "daily" : "weekly",
-    priority: route === "" ? 1 : 0.8,
+  const lastModified = new Date("2026-12-25T00:00:00.000Z");
+
+  return STATIC_ROUTES.map((route) => ({
+    url: `${seoConfig.siteUrl}${route.path}`,
+    lastModified,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
 }
