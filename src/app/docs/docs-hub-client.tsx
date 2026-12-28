@@ -24,13 +24,22 @@ function parsePlatform(value: string | null): PlatformId {
   return "android";
 }
 
-export function DocsQuickStartClient({
+export function DocsQuickStartClient(props: DocsQuickStartClientProps) {
+  const searchParams = useSearchParams();
+  return (
+    <DocsQuickStartTabs
+      {...props}
+      initialPlatform={parsePlatform(searchParams.get("platform"))}
+    />
+  );
+}
+
+/** Also the Suspense fallback, so the static HTML ships the real snippets. */
+export function DocsQuickStartTabs({
   platforms,
   labels,
-}: DocsQuickStartClientProps) {
-  const searchParams = useSearchParams();
-  const initialPlatform = parsePlatform(searchParams.get("platform"));
-
+  initialPlatform = "android",
+}: DocsQuickStartClientProps & { initialPlatform?: PlatformId }) {
   return (
     <div className="space-y-8">
       <div>

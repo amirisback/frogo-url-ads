@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { getCurrentLocale, getCurrentDictionary } from "@/lib/i18n-server";
 import {
   generatePageSeo,
@@ -7,6 +7,7 @@ import {
   generateWebsiteJsonLd,
   generateSoftwareSuiteJsonLd,
 } from "@/lib/seo";
+import { JsonLd } from "./_components/json-ld";
 import { ThemeProvider } from "./providers";
 import { SiteHeader } from "./_components/site-header";
 import { SiteFooter } from "./_components/site-footer";
@@ -14,6 +15,11 @@ import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
@@ -25,12 +31,18 @@ const geistMono = Geist_Mono({
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, dict } = await getCurrentDictionary();
 
+  const defaults = generatePageSeo({
+    title: dict.metadata.title,
+    description: dict.metadata.description,
+    locale,
+  });
+
   return {
-    ...generatePageSeo({
-      title: dict.metadata.title,
-      description: dict.metadata.description,
-      locale,
-    }),
+    ...defaults,
+    // Pages set these themselves; inherited, they would give the 404 page the
+    // homepage's canonical and an "index" directive.
+    alternates: undefined,
+    robots: undefined,
     appleWebApp: {
       capable: true,
       statusBarStyle: "default",
@@ -44,8 +56,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1120" },
+    { media: "(prefers-color-scheme: light)", color: "#fbfdfb" },
+    { media: "(prefers-color-scheme: dark)", color: "#081713" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -67,19 +79,10 @@ export default async function RootLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bricolage.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              organizationJsonLd,
-              websiteJsonLd,
-              softwareJsonLd,
-            ]),
-          }}
-        />
+        <JsonLd data={[organizationJsonLd, websiteJsonLd, softwareJsonLd]} />
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <ThemeProvider

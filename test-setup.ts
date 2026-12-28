@@ -6,6 +6,7 @@ import { mock } from "bun:test";
 mock.module("server-only", () => ({}));
 
 mock.module("next/font/google", () => ({
+  Bricolage_Grotesque: () => ({ variable: "--font-bricolage" }),
   Geist: () => ({ variable: "--font-geist-sans" }),
   Geist_Mono: () => ({ variable: "--font-geist-mono" }),
 }));

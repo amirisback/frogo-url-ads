@@ -6,12 +6,16 @@ import type {
   FormatCategory,
   PlatformId,
 } from "@/data/ecosystem";
+import { FormatThumbnail } from "@/app/_components/illustrations/format-thumbnail";
 import { CheckIcon, PlatformIcon } from "@/app/_components/platform-icons";
 
 interface FormatsCatalogClientProps {
   formats: AdFormatItem[];
   labels: {
     all: string;
+    allPlatforms: string;
+    categoryGroup: string;
+    platformGroup: string;
     core: string;
     marketplace: string;
     appPromo: string;
@@ -37,7 +41,7 @@ export function FormatsCatalogClient({
   ];
 
   const platformFilters: { id: PlatformId | "all"; label: string }[] = [
-    { id: "all", label: labels.all },
+    { id: "all", label: labels.allPlatforms },
     { id: "android", label: "Android" },
     { id: "ios", label: "iOS" },
     { id: "unity", label: "Unity" },
@@ -52,11 +56,11 @@ export function FormatsCatalogClient({
 
   return (
     <div>
-      <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 lg:flex-row lg:items-center lg:justify-between">
         <div
           className="flex flex-wrap gap-2"
           role="group"
-          aria-label="Filter kategori format iklan"
+          aria-label={labels.categoryGroup}
         >
           {categories.map((cat) => {
             const active = category === cat.id;
@@ -66,7 +70,7 @@ export function FormatsCatalogClient({
                 type="button"
                 onClick={() => setCategory(cat.id)}
                 aria-pressed={active}
-                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                className={`cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                   active
                     ? "bg-primary text-primary-foreground"
                     : "border border-border bg-card text-muted-foreground hover:text-foreground"
@@ -78,7 +82,11 @@ export function FormatsCatalogClient({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div
+          className="flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label={labels.platformGroup}
+        >
           {platformFilters.map((pf) => {
             const active = platform === pf.id;
             return (
@@ -87,7 +95,7 @@ export function FormatsCatalogClient({
                 type="button"
                 onClick={() => setPlatform(pf.id)}
                 aria-pressed={active}
-                className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                className={`cursor-pointer rounded-full px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                   active
                     ? "bg-foreground text-background"
                     : "border border-border bg-card text-muted-foreground hover:text-foreground"
@@ -100,7 +108,7 @@ export function FormatsCatalogClient({
         </div>
       </div>
 
-      <p className="mt-4 text-sm text-muted-foreground">
+      <p className="mt-4 text-sm text-muted-foreground" aria-live="polite">
         <span className="font-semibold text-foreground">{filtered.length}</span>{" "}
         {labels.resultCount}
       </p>
@@ -109,9 +117,10 @@ export function FormatsCatalogClient({
         {filtered.map((format) => (
           <article
             key={format.id}
-            className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-border-strong"
+            className="flex h-full flex-col rounded-3xl border border-border bg-card p-4"
           >
-            <div className="flex items-start justify-between gap-3">
+            <FormatThumbnail format={format} className="mb-5 aspect-[2/1]" />
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="rounded-full bg-primary-soft px-3 py-0.5 text-xs font-semibold text-primary-soft-foreground">
                 {format.badge}
               </span>
@@ -142,7 +151,9 @@ export function FormatsCatalogClient({
                 {format.supportedPlatforms.map((pid) => (
                   <span key={pid} className="inline-flex items-center gap-1">
                     <PlatformIcon platform={pid} className="h-3.5 w-3.5" />
-                    <span className="capitalize">{pid}</span>
+                    <span>
+                      {platformFilters.find((pf) => pf.id === pid)?.label}
+                    </span>
                   </span>
                 ))}
               </div>

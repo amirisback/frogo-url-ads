@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Frogo URL Ads — SDK Iklan Interstitial Berbasis URL & Zero Tracking",
-    "description": "Portal produk dan pusat dokumentasi resmi Frogo URL Ads untuk Android, iOS, dan Unity. Tanpa pelacakan, security-hardened, dan 15 varian kartu afiliasi native."
+    "title": "Frogo URL Ads: SDK Iklan Interstitial Android, iOS & Unity",
+    "description": "SDK iklan interstitial open source berbasis URL untuk Android, iOS, dan Unity. Pakai URL Anda sendiri, tanpa pelacakan, dengan 15 varian kartu afiliasi native."
   },
   "common": {
     "brandName": "Frogo URL Ads",
@@ -32,14 +32,15 @@
     "privacy": "Privasi",
     "menu": "Menu",
     "closeMenu": "Tutup menu",
-    "primaryLabel": "Navigasi utama"
+    "primaryLabel": "Navigasi utama",
+    "breadcrumbHome": "Beranda"
   },
   "home": {
     "eyebrow": "SDK Open Source · Apache 2.0 · v1.0.0",
     "title": "Monetisasi dengan URL Anda sendiri. Tanpa pelacakan.",
-    "subtitle": "Frogo URL Ads adalah SDK iklan interstitial security-hardened untuk Android, iOS, dan Unity. Tampilkan halaman web, gambar langsung, 15 varian kartu afiliasi native, dan video TikTok lewat Embed Player resmi — tanpa server iklan pihak ketiga.",
+    "subtitle": "SDK iklan interstitial untuk Android, iOS, dan Unity. Tampilkan halaman web, gambar, kartu afiliasi, atau video TikTok dari daftar URL Anda, tanpa server iklan pihak ketiga.",
     "primaryCta": "Mulai Integrasi",
-    "secondaryCta": "Jelajahi Dokumentasi",
+    "secondaryCta": "Lihat Format Iklan",
     "trustItems": {
       "zeroTrackingTitle": "Zero Tracking",
       "zeroTrackingDesc": "Tanpa AD_ID, IDFA, atau endpoint telemetri",
@@ -50,45 +51,42 @@
       "licenseTitle": "Apache 2.0",
       "licenseDesc": "Terbuka, ringan, dan bebas vendor lock-in"
     },
-    "howItWorksEyebrow": "Alur Integrasi",
-    "howItWorksTitle": "Mulai dalam tiga langkah sederhana",
+    "howItWorksTitle": "Mulai dalam tiga langkah",
     "howItWorksSubtitle": "Lifecycle familiar ala AdMob memudahkan migrasi dari integrasi interstitial yang sudah Anda kenal.",
     "steps": {
-      "step1Num": "01",
       "step1Title": "Pasang SDK",
       "step1Desc": "Tambahkan via JitPack (Android), Swift Package Manager (iOS), atau Git URL UPM (Unity).",
-      "step2Num": "02",
       "step2Title": "Pasok Daftar URL",
       "step2Desc": "Gunakan daftar statis, impor CSV Shopee/TikTok RFC-4180, Remote Config, atau API internal Anda.",
-      "step3Num": "03",
       "step3Title": "Preload & Tampilkan",
       "step3Desc": "Panggil load(), cek isReady, tampilkan saat jeda alami, dan panggil destroy() saat selesai."
     },
-    "formatsEyebrow": "Format Iklan",
     "formatsTitle": "Satu SDK untuk web, gambar, afiliasi & kreator",
     "formatsSubtitle": "Seluruh format berjalan dengan sanitasi HTTPS ketat, tombol tutup 0–5 detik, dan kontrol frekuensi bawaan.",
     "formatsCta": "Lihat semua format & varian",
-    "platformsEyebrow": "Developer Hub",
     "platformsTitle": "Pilih SDK sesuai platform Anda",
     "platformsSubtitle": "Tiga repository mandiri dengan paritas API, dokumentasi GitHub Pages interaktif, dan kode siap produksi.",
-    "quickStartEyebrow": "Quick Start",
     "quickStartTitle": "Cuplikan kode siap pakai",
     "quickStartSubtitle": "Ganti tab untuk melihat instalasi dan inisialisasi asli dari masing-masing repository.",
-    "privacyEyebrow": "Keamanan & Privasi",
     "privacyTitle": "Dirancang untuk lolos audit keamanan & privasi store",
     "privacySubtitle": "HTTPS-only secara default, pencocokan domain dot-boundary, tanpa JS bridge berbahaya, dan transparan untuk Google Play Data Safety serta App Store Privacy.",
     "privacyCta": "Baca panduan privasi lengkap",
-    "faqEyebrow": "FAQ",
     "faqTitle": "Pertanyaan yang sering diajukan",
     "finalCtaTitle": "Siap memasang Frogo URL Ads?",
     "finalCtaSubtitle": "Buka pusat dokumentasi atau langsung akses repository Android, iOS, dan Unity.",
     "finalCtaPrimary": "Buka Developer Hub",
-    "finalCtaSecondary": "Lihat di GitHub"
+    "finalCtaSecondary": "Lihat di GitHub",
+    "heroAlt": "Ilustrasi katak Frogo menangkap sebuah URL dengan lidahnya, di samping ponsel yang menampilkan URL itu sebagai iklan interstitial.",
+    "privacyPoints": [
+      "Hanya HTTPS secara default (allowHttp = false)",
+      "Tanpa AD_ID, IDFA/ATT, atau telemetri ke Frogobox",
+      "Tanpa @JavascriptInterface atau WKScriptMessageHandler",
+      "Kolom Komisi pada CSV afiliasi dibuang otomatis"
+    ]
   },
   "docs": {
     "metaTitle": "Developer Hub & Dokumentasi",
     "metaDescription": "Pusat dokumentasi Frogo URL Ads untuk Android, iOS, dan Unity: instalasi, Quick Start, konfigurasi, 15 varian kartu, dan praktik terbaik produksi.",
-    "eyebrow": "Developer Hub",
     "title": "Dokumentasi Frogo URL Ads",
     "subtitle": "Panduan lintas platform untuk memulai cepat, memahami konfigurasi keamanan, dan langsung menuju dokumentasi lengkap GitHub Pages masing-masing SDK.",
     "jumpLinksTitle": "Daftar Isi",
@@ -120,12 +118,16 @@
     "colDont": "DON'T",
     "colPlatform": "Platform",
     "colOgFetch": "OG Prefetch",
-    "colNotes": "Catatan"
+    "colNotes": "Catatan",
+    "installHeading": "1. Dependensi / Instalasi",
+    "initHeading": "2. Inisialisasi & Tampilkan Interstitial",
+    "colEnum": "Enum (Android / iOS / Unity)",
+    "yes": "Ya",
+    "no": "Tidak"
   },
   "formats": {
     "metaTitle": "Format Iklan & Varian Kartu",
     "metaDescription": "Jelajahi seluruh format iklan Frogo URL Ads: Hardened Web Page, Direct Image, 15 varian kartu afiliasi native, Google Play Promo, dan TikTok Embed Player.",
-    "eyebrow": "Katalog Format",
     "title": "Format Iklan & 15 Varian Kartu Native",
     "subtitle": "Filter berdasarkan kategori atau platform untuk melihat format yang paling cocok bagi aplikasi dan kampanye Anda.",
     "filterAll": "Semua Format",
@@ -137,12 +139,14 @@
     "supportedOn": "Mendukung:",
     "variantsHeading": "Rincian 3 Keluarga Varian Kartu",
     "editorialLabel": "Editorial (3)",
-    "playableLabel": "Playable Mini-Game (2)"
+    "playableLabel": "Playable Mini-Game (2)",
+    "filterCategoryLabel": "Filter kategori format iklan",
+    "filterPlatformLabel": "Filter platform",
+    "filterAllPlatforms": "Semua Platform"
   },
   "platforms": {
     "metaTitle": "Perbandingan Platform SDK",
     "metaDescription": "Bandingkan kapabilitas Frogo URL Ads untuk Android (Kotlin), iOS (Swift), dan Unity (C#): target minimum, engine rendering, fallback, dan privasi.",
-    "eyebrow": "Ekosistem Lintas Platform",
     "title": "Android, iOS, dan Unity",
     "subtitle": "Semua platform berbagi desain API serupa, sanitasi URL ketat, dan prinsip zero-tracking yang konsisten.",
     "matrixTitle": "Matriks Perbandingan Kapabilitas",
@@ -157,7 +161,6 @@
   "privacy": {
     "metaTitle": "Privasi, Keamanan & Data Safety",
     "metaDescription": "Arsitektur keamanan URL, WebView/WKWebView hardening, prinsip zero-tracking, serta panduan Google Play Data Safety dan App Store Privacy Frogo URL Ads.",
-    "eyebrow": "Keamanan & Privasi",
     "title": "Zero Tracking secara arsitektur",
     "subtitle": "Frogo URL Ads dibangun tanpa endpoint telemetri, tanpa Advertising ID, dan dengan pengamanan berlapis di setiap lapisan rendering web maupun pemuatan media.",
     "pillarsTitle": "Empat Pilar Keamanan",

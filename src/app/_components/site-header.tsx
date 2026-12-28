@@ -54,12 +54,12 @@ export function SiteHeader({
           className="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <BrandMark className="h-8 w-8" />
-          <span className="text-base font-semibold tracking-tight text-foreground">
+          <span className="font-display text-lg font-bold tracking-tight text-foreground">
             {brandName}
           </span>
         </Link>
 
-        <nav aria-label={navLabels.primaryLabel} className="hidden md:block">
+        <nav aria-label={navLabels.primaryLabel} className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {links.map((item) => {
               const isActive = pathname === item.href;
@@ -82,7 +82,7 @@ export function SiteHeader({
           </ul>
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-2.5 md:flex">
+        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
           <ExternalLink
             href={PORTAL_REPO_URL}
             ariaLabel={githubLabel}
@@ -104,7 +104,7 @@ export function SiteHeader({
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-panel"
           aria-label={menuOpen ? navLabels.closeMenu : navLabels.menu}
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:hidden"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:hidden"
         >
           {menuOpen ? (
             <svg
@@ -137,7 +137,7 @@ export function SiteHeader({
       {menuOpen ? (
         <div
           id="mobile-nav-panel"
-          className="border-t border-border bg-background px-4 pb-5 pt-3 md:hidden"
+          className="border-t border-border bg-background px-4 pb-5 pt-3 lg:hidden"
         >
           <ul className="space-y-1">
             {links.map((item) => {

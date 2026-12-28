@@ -16,19 +16,19 @@ interface PlatformCardProps {
 }
 
 const ACCENT_BY_PLATFORM: Record<SdkPlatform["id"], string> = {
-  android: "bg-emerald-soft text-emerald-foreground border-emerald/20",
-  ios: "bg-secondary text-foreground border-border-strong",
-  unity: "bg-primary-soft text-primary-soft-foreground border-primary/20",
+  android: "bg-art-frog text-art-ink border-transparent",
+  ios: "bg-art-sun text-art-ink border-transparent",
+  unity: "bg-art-bloom text-art-ink border-transparent",
 };
 
 export function PlatformCard({ platform, labels }: PlatformCardProps) {
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-border-strong">
+    <article className="flex h-full flex-col rounded-3xl border border-border bg-card p-6">
       <div className="flex items-start justify-between gap-3">
         <div
-          className={`flex h-11 w-11 items-center justify-center rounded-xl border ${ACCENT_BY_PLATFORM[platform.id]}`}
+          className={`flex h-12 w-12 items-center justify-center rounded-xl border ${ACCENT_BY_PLATFORM[platform.id]}`}
         >
-          <PlatformIcon platform={platform.id} className="h-5 w-5" />
+          <PlatformIcon platform={platform.id} className="h-6 w-6" />
         </div>
         <div className="flex flex-wrap justify-end gap-1.5">
           <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-xs font-medium text-foreground">
@@ -40,7 +40,7 @@ export function PlatformCard({ platform, labels }: PlatformCardProps) {
         </div>
       </div>
 
-      <h3 className="mt-5 text-lg font-semibold tracking-tight text-foreground">
+      <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-foreground">
         {platform.name}
       </h3>
       <p className="mt-1 text-sm text-muted-foreground">

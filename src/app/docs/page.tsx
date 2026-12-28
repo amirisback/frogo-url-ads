@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getCurrentDictionary } from "@/lib/i18n-server";
-import { generatePageSeo } from "@/lib/seo";
+import { generateBreadcrumbJsonLd, generatePageSeo } from "@/lib/seo";
+import { JsonLd } from "@/app/_components/json-ld";
+import { PageHero } from "@/app/_components/page-hero";
+import { DocsScene } from "@/app/_components/illustrations/scenes";
 import {
   BEST_PRACTICES,
   CONFIG_OPTIONS,
@@ -12,7 +15,7 @@ import {
 import { PlatformCard } from "@/app/_components/platform-card";
 import { ExternalLink } from "@/app/_components/external-link";
 import { ExternalLinkIcon } from "@/app/_components/platform-icons";
-import { DocsQuickStartClient } from "./docs-hub-client";
+import { DocsQuickStartClient, DocsQuickStartTabs } from "./docs-hub-client";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, dict } = await getCurrentDictionary();
@@ -27,6 +30,16 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function DocsPage() {
   const { dict } = await getCurrentDictionary();
 
+  const quickStartLabels = {
+    copy: dict.common.copy,
+    copied: dict.common.copied,
+    copyFailed: dict.common.copyFailed,
+    openDocs: dict.common.openDocs,
+    openRepo: dict.common.openRepo,
+    installHeading: dict.docs.installHeading,
+    initHeading: dict.docs.initHeading,
+  };
+
   const jumpLinks = [
     { id: "sdk-docs", label: dict.docs.jumpSdk },
     { id: "quick-start", label: dict.docs.jumpQuickStart },
@@ -38,20 +51,18 @@ export default async function DocsPage() {
 
   return (
     <main className="flex-1 bg-background">
-      {/* Developer Hub Header */}
-      <section className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <p className="text-xs font-semibold tracking-wider text-primary uppercase">
-            {dict.docs.eyebrow}
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            {dict.docs.title}
-          </h1>
-          <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            {dict.docs.subtitle}
-          </p>
-        </div>
-      </section>
+      <JsonLd
+        data={generateBreadcrumbJsonLd({
+          homeLabel: dict.nav.breadcrumbHome,
+          pageLabel: dict.docs.metaTitle,
+          pathname: "/docs",
+        })}
+      />
+      <PageHero
+        title={dict.docs.title}
+        subtitle={dict.docs.subtitle}
+        illustration={<DocsScene className="w-full" />}
+      />
 
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Sticky Jump-Link Sidebar (Google Developers style) */}
@@ -107,7 +118,7 @@ export default async function DocsPage() {
             <p className="mt-2 text-sm text-muted-foreground">
               {dict.docs.sdkSectionDesc}
             </p>
-            <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-6 grid gap-5 xl:grid-cols-3">
               {SDK_PLATFORMS.map((platform) => (
                 <PlatformCard
                   key={platform.id}
@@ -132,20 +143,15 @@ export default async function DocsPage() {
             <div className="mt-6">
               <Suspense
                 fallback={
-                  <div className="h-64 animate-pulse rounded-2xl border border-border bg-surface" />
+                  <DocsQuickStartTabs
+                    platforms={SDK_PLATFORMS}
+                    labels={quickStartLabels}
+                  />
                 }
               >
                 <DocsQuickStartClient
                   platforms={SDK_PLATFORMS}
-                  labels={{
-                    copy: dict.common.copy,
-                    copied: dict.common.copied,
-                    copyFailed: dict.common.copyFailed,
-                    openDocs: dict.common.openDocs,
-                    openRepo: dict.common.openRepo,
-                    installHeading: "1. Dependensi / Instalasi",
-                    initHeading: "2. Inisialisasi & Tampilkan Interstitial",
-                  }}
+                  labels={quickStartLabels}
                 />
               </Suspense>
             </div>
@@ -222,17 +228,17 @@ export default async function DocsPage() {
                     {family.enumAndroid}
                   </p>
                   <p className="mt-4 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                    Editorial (3)
+                    {dict.formats.editorialLabel}
                   </p>
-                  <ul className="mt-2 space-y-1 font-mono text-[11px] text-foreground">
+                  <ul className="mt-2 space-y-1 font-mono text-xs break-all text-foreground">
                     {family.editorial.map((v) => (
                       <li key={v}>{v}</li>
                     ))}
                   </ul>
                   <p className="mt-4 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                    Playable (2)
+                    {dict.formats.playableLabel}
                   </p>
-                  <ul className="mt-2 space-y-1 font-mono text-[11px] text-emerald">
+                  <ul className="mt-2 space-y-1 font-mono text-xs break-all text-emerald">
                     {family.playable.map((v) => (
                       <li key={v}>{v}</li>
                     ))}
@@ -266,7 +272,7 @@ export default async function DocsPage() {
                       {dict.docs.colPlatform}
                     </th>
                     <th className="px-4 py-3 font-semibold text-foreground">
-                      Enum (Android / iOS / Unity)
+                      {dict.docs.colEnum}
                     </th>
                     <th className="px-4 py-3 font-semibold text-foreground">
                       {dict.docs.colOgFetch}
@@ -293,7 +299,7 @@ export default async function DocsPage() {
                               : "bg-secondary text-muted-foreground"
                           }`}
                         >
-                          {item.ogFetchAllowed ? "Ya" : "Tidak"}
+                          {item.ogFetchAllowed ? dict.docs.yes : dict.docs.no}
                         </span>
                       </td>
                       <td className="px-4 py-3 text-muted-foreground">

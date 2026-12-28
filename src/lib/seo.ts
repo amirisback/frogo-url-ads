@@ -4,9 +4,14 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/config";
 import { i18n } from "@/i18n/config";
+import type { SdkPlatform } from "@/data/ecosystem";
 import { SITE_URL, withBasePath } from "@/lib/site";
 
 const SITE_NAME = process.env.NEXT_PUBLIC_APP_NAME?.trim() || "Frogo URL Ads";
+
+// Search Console "HTML tag" token; the meta tag is omitted while this is empty.
+const GOOGLE_SITE_VERIFICATION =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
 export const seoConfig = {
   siteUrl: SITE_URL,
@@ -20,13 +25,27 @@ export interface AlternatesResult {
 }
 
 /**
+ * Absolute URL in the trailing-slash form GitHub Pages serves, so canonical,
+ * og:url, and sitemap all name the same address and none of them redirects.
+ */
+export function absoluteUrl(pathname: string): string {
+  const segments = pathname.replace(/^\/+|\/+$/g, "");
+  return segments
+    ? `${seoConfig.siteUrl}/${segments}/`
+    : `${seoConfig.siteUrl}/`;
+}
+
+/**
  * Generate canonical URL
  */
 export function generateAlternates(pathname: string): AlternatesResult {
-  const cleanPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
-  return {
-    canonical: `${seoConfig.siteUrl}${cleanPath === "/" ? "" : cleanPath}`,
-  };
+  return { canonical: absoluteUrl(pathname) };
+}
+
+/** Share image (1200x630) for a route: public/og/<route>.png */
+export function ogImageUrl(pathname: string): string {
+  const name = pathname.replace(/^\/+|\/+$/g, "") || "home";
+  return `${seoConfig.siteUrl}/og/${name}.png`;
 }
 
 /**
@@ -45,7 +64,6 @@ export function generateOgMetadata({
   pathname?: string;
   images?: string[];
 }): Metadata["openGraph"] {
-  const cleanPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
   return {
     title,
     description,
@@ -55,12 +73,12 @@ export function generateOgMetadata({
       .filter((l) => l !== locale)
       .map((l) => (l === "id" ? "id_ID" : "en_US")),
     type: "website",
-    url: `${seoConfig.siteUrl}${cleanPath === "/" ? "" : cleanPath}`,
+    url: absoluteUrl(pathname),
     images: images ?? [
       {
-        url: `${seoConfig.siteUrl}/icon-512x512.png`,
-        width: 512,
-        height: 512,
+        url: ogImageUrl(pathname),
+        width: 1200,
+        height: 630,
         alt: title,
       },
     ],
@@ -73,17 +91,19 @@ export function generateOgMetadata({
 export function generateTwitterMetadata({
   title,
   description,
+  pathname = "",
   images,
 }: {
   title: string;
   description: string;
+  pathname?: string;
   images?: string[];
 }): Metadata["twitter"] {
   return {
     card: "summary_large_image",
     title,
     description,
-    images: images ?? [`${seoConfig.siteUrl}/icon-512x512.png`],
+    images: images ?? [ogImageUrl(pathname)],
   };
 }
 
@@ -95,7 +115,7 @@ export function generateWebsiteJsonLd(locale: Locale): Record<string, unknown> {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: seoConfig.siteName,
-    url: seoConfig.siteUrl,
+    url: absoluteUrl("/"),
     inLanguage: locale === "id" ? "id-ID" : "en-US",
   };
 }
@@ -108,8 +128,8 @@ export function generateOrganizationJsonLd(): Record<string, unknown> {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: seoConfig.siteName,
-    url: seoConfig.siteUrl,
-    logo: `${seoConfig.siteUrl}/icon-512x512.svg`,
+    url: absoluteUrl("/"),
+    logo: `${seoConfig.siteUrl}/icon-512x512.png`,
     sameAs: [
       "https://github.com/amirisback/frogo-url-ads",
       "https://github.com/amirisback/frogo-url-ads-android",
@@ -131,12 +151,63 @@ export function generateSoftwareSuiteJsonLd(): Record<string, unknown> {
     operatingSystem: "Android, iOS, Unity",
     softwareVersion: "1.0.0",
     license: "https://www.apache.org/licenses/LICENSE-2.0",
-    url: seoConfig.siteUrl,
+    url: absoluteUrl("/"),
     offers: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
     },
+  };
+}
+
+/**
+ * Generate JSON-LD breadcrumbs for a top-level page
+ */
+export function generateBreadcrumbJsonLd({
+  homeLabel,
+  pageLabel,
+  pathname,
+}: {
+  homeLabel: string;
+  pageLabel: string;
+  pathname: string;
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: homeLabel,
+        item: absoluteUrl("/"),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: pageLabel,
+        item: absoluteUrl(pathname),
+      },
+    ],
+  };
+}
+
+/**
+ * Generate JSON-LD structured data for one SDK repository
+ */
+export function generateSdkSourceJsonLd(
+  platform: SdkPlatform
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: platform.name,
+    codeRepository: platform.repoUrl,
+    programmingLanguage: platform.language,
+    runtimePlatform: platform.minTarget,
+    version: platform.version.replace(/^v/, ""),
+    license: "https://www.apache.org/licenses/LICENSE-2.0",
+    url: platform.docsUrl,
   };
 }
 
@@ -216,6 +287,14 @@ export function generatePageSeo({
       pathname,
       images,
     }),
-    twitter: generateTwitterMetadata({ title: fullTitle, description, images }),
+    twitter: generateTwitterMetadata({
+      title: fullTitle,
+      description,
+      pathname,
+      images,
+    }),
+    verification: GOOGLE_SITE_VERIFICATION
+      ? { google: GOOGLE_SITE_VERIFICATION }
+      : undefined,
   };
 }

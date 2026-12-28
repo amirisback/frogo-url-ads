@@ -3,78 +3,119 @@
 @variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --surface: #f8fafc;
-  --foreground: #0f172a;
+  --background: #fbfdfb;
+  --surface: #eef6f0;
+  --foreground: #10261f;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #10261f;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #1a73e8;
-  --primary-hover: #1557b0;
+  --popover-foreground: #10261f;
+  --primary: #0b7a53;
+  --primary-hover: #095f41;
   --primary-foreground: #ffffff;
-  --primary-soft: #e8f0fe;
-  --primary-soft-foreground: #174ea6;
+  --primary-soft: #d8f0e2;
+  --primary-soft-foreground: #0a4f37;
   --emerald: #15803d;
   --emerald-soft: #dcfce7;
   --emerald-foreground: #14532d;
   --amber: #b45309;
   --amber-soft: #fef3c7;
   --amber-foreground: #78350f;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
+  --secondary: #eef6f0;
+  --secondary-foreground: #10261f;
+  --muted: #e6f0e9;
+  --muted-foreground: #4a6158;
+  --accent: #e6f0e9;
+  --accent-foreground: #10261f;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --input: #cbd5e1;
-  --ring: #1a73e8;
-  --code-bg: #0f172a;
-  --code-fg: #e2e8f0;
-  --code-muted: #94a3b8;
-  --code-border: #1e293b;
+  --border: #d8e5dd;
+  --border-strong: #b4cabd;
+  --input: #b4cabd;
+  --ring: #0b7a53;
+  --code-bg: #0a211a;
+  --code-fg: #e3f2ea;
+  --code-muted: #94b5a6;
+  --code-border: #1c3b30;
+
+  /* Pond surfaces & illustration palette */
+  --pond: #0d4a3b;
+  --pond-deep: #08372c;
+  --pond-line: #23705b;
+  --pond-foreground: #f3fbf5;
+  --pond-muted: #b9dccb;
+  --lime: #c9f04f;
+  --lime-hover: #dbf985;
+  --lime-foreground: #10261f;
+  --art-frog: #86cf4b;
+  --art-frog-dark: #5ba836;
+  --art-belly: #e4f5b8;
+  --art-pad: #2f9e6b;
+  --art-pad-dark: #1c7650;
+  --art-bloom: #ff9dbd;
+  --art-bloom-dark: #ee6c98;
+  --art-sun: #ffd34d;
+  --art-ink: #10261f;
+  --art-paper: #ffffff;
+  --art-mist: #cfe6da;
   --radius: 0.75rem;
 }
 
 .dark {
-  --background: #0b1120;
-  --surface: #0f172a;
-  --foreground: #f1f5f9;
-  --card: #111827;
-  --card-foreground: #f1f5f9;
-  --popover: #111827;
-  --popover-foreground: #f1f5f9;
-  --primary: #60a5fa;
-  --primary-hover: #93c5fd;
-  --primary-foreground: #0b1120;
-  --primary-soft: #172554;
-  --primary-soft-foreground: #bfdbfe;
+  --background: #081713;
+  --surface: #0c1f19;
+  --foreground: #eaf6ef;
+  --card: #10271f;
+  --card-foreground: #eaf6ef;
+  --popover: #10271f;
+  --popover-foreground: #eaf6ef;
+  --primary: #5fd39a;
+  --primary-hover: #8ae3b6;
+  --primary-foreground: #062018;
+  --primary-soft: #143d2f;
+  --primary-soft-foreground: #b9efd3;
   --emerald: #34d399;
   --emerald-soft: #064e3b;
   --emerald-foreground: #a7f3d0;
   --amber: #fbbf24;
   --amber-soft: #451a03;
   --amber-foreground: #fde68a;
-  --secondary: #1e293b;
-  --secondary-foreground: #f1f5f9;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #1e293b;
-  --accent-foreground: #f1f5f9;
+  --secondary: #17332a;
+  --secondary-foreground: #eaf6ef;
+  --muted: #17332a;
+  --muted-foreground: #9dbcae;
+  --accent: #17332a;
+  --accent-foreground: #eaf6ef;
   --destructive: #ef4444;
   --destructive-foreground: #0b1120;
-  --border: #1e293b;
-  --border-strong: #334155;
-  --input: #334155;
-  --ring: #60a5fa;
-  --code-bg: #020617;
-  --code-fg: #e2e8f0;
-  --code-muted: #94a3b8;
-  --code-border: #1e293b;
+  --border: #1d3b30;
+  --border-strong: #2f5747;
+  --input: #2f5747;
+  --ring: #5fd39a;
+  --code-bg: #05110d;
+  --code-fg: #e3f2ea;
+  --code-muted: #94b5a6;
+  --code-border: #1c3b30;
+
+  --pond: #0c3a2f;
+  --pond-deep: #072a21;
+  --pond-line: #1b5746;
+  --pond-foreground: #f3fbf5;
+  --pond-muted: #b9dccb;
+  --lime: #c9f04f;
+  --lime-hover: #dbf985;
+  --lime-foreground: #10261f;
+  --art-frog: #7cc443;
+  --art-frog-dark: #529a31;
+  --art-belly: #d8ecaa;
+  --art-pad: #2a8f61;
+  --art-pad-dark: #196a48;
+  --art-bloom: #ff9dbd;
+  --art-bloom-dark: #ee6c98;
+  --art-sun: #ffd34d;
+  --art-ink: #10261f;
+  --art-paper: #f1f7f3;
+  --art-mist: #b8d3c5;
 }
 
 @theme inline {
@@ -112,12 +153,34 @@
   --color-code-fg: var(--code-fg);
   --color-code-muted: var(--code-muted);
   --color-code-border: var(--code-border);
+  --color-pond: var(--pond);
+  --color-pond-deep: var(--pond-deep);
+  --color-pond-line: var(--pond-line);
+  --color-pond-foreground: var(--pond-foreground);
+  --color-pond-muted: var(--pond-muted);
+  --color-lime: var(--lime);
+  --color-lime-hover: var(--lime-hover);
+  --color-lime-foreground: var(--lime-foreground);
+  --color-art-frog: var(--art-frog);
+  --color-art-frog-dark: var(--art-frog-dark);
+  --color-art-belly: var(--art-belly);
+  --color-art-pad: var(--art-pad);
+  --color-art-pad-dark: var(--art-pad-dark);
+  --color-art-bloom: var(--art-bloom);
+  --color-art-bloom-dark: var(--art-bloom-dark);
+  --color-art-sun: var(--art-sun);
+  --color-art-ink: var(--art-ink);
+  --color-art-paper: var(--art-paper);
+  --color-art-mist: var(--art-mist);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage), var(--font-geist-sans), sans-serif;
+  --animate-hover-bob: hover-bob 3.6s ease-in-out infinite;
+  --animate-ripple: ripple 5s ease-out infinite;
 }
 
 html {
@@ -140,13 +203,33 @@ body {
     sans-serif;
 }
 
-/* Subtle dot grid for hero background matching Google Developers clean aesthetic */
-.hero-grid-bg {
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--border-strong) 55%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 24px 24px;
+h1,
+h2 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+@keyframes hover-bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* Lets SVG groups scale around their own centre */
+.art-origin {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 /* Scrollable code & tab strip without ugly default scrollbars */

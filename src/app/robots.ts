@@ -8,8 +8,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
+        // Crawlers need /_next/ to render the page, so nothing is blocked.
         allow: "/",
-        disallow: ["/_next/"],
       },
     ],
     sitemap: `${seoConfig.siteUrl}/sitemap.xml`,

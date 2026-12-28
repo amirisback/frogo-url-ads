@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { getCurrentDictionary } from "@/lib/i18n-server";
-import { generatePageSeo } from "@/lib/seo";
+import {
+  generateBreadcrumbJsonLd,
+  generatePageSeo,
+  generateSdkSourceJsonLd,
+} from "@/lib/seo";
+import { JsonLd } from "@/app/_components/json-ld";
+import { PageHero } from "@/app/_components/page-hero";
+import { PlatformsScene } from "@/app/_components/illustrations/scenes";
 import { PLATFORM_COMPARISON_ROWS, SDK_PLATFORMS } from "@/data/ecosystem";
 import { PlatformCard } from "@/app/_components/platform-card";
 import { CodeSnippetTabs } from "@/app/_components/code-snippet-tabs";
@@ -21,23 +28,25 @@ export default async function PlatformsPage() {
 
   return (
     <main className="flex-1 bg-background">
-      <section className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <p className="text-xs font-semibold tracking-wider text-primary uppercase">
-            {dict.platforms.eyebrow}
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            {dict.platforms.title}
-          </h1>
-          <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            {dict.platforms.subtitle}
-          </p>
-        </div>
-      </section>
+      <JsonLd
+        data={[
+          ...SDK_PLATFORMS.map(generateSdkSourceJsonLd),
+          generateBreadcrumbJsonLd({
+            homeLabel: dict.nav.breadcrumbHome,
+            pageLabel: dict.platforms.metaTitle,
+            pathname: "/platforms",
+          }),
+        ]}
+      />
+      <PageHero
+        title={dict.platforms.title}
+        subtitle={dict.platforms.subtitle}
+        illustration={<PlatformsScene className="w-full" />}
+      />
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <SectionHeading title={dict.platforms.linksTitle} />
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 lg:grid-cols-3">
           {SDK_PLATFORMS.map((platform) => (
             <PlatformCard
               key={platform.id}
@@ -110,7 +119,7 @@ export default async function PlatformsPage() {
 
       <section className="border-t border-border bg-background py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading title={dict.platforms.installTitle} align="center" />
+          <SectionHeading title={dict.platforms.installTitle} />
           <div className="mt-8">
             <CodeSnippetTabs
               platforms={SDK_PLATFORMS}

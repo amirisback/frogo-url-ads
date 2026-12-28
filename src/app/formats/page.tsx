@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { getCurrentDictionary } from "@/lib/i18n-server";
-import { generatePageSeo } from "@/lib/seo";
+import { generateBreadcrumbJsonLd, generatePageSeo } from "@/lib/seo";
+import { JsonLd } from "@/app/_components/json-ld";
+import { PageHero } from "@/app/_components/page-hero";
+import { FormatsScene } from "@/app/_components/illustrations/scenes";
 import { AD_FORMATS, VARIANT_FAMILIES } from "@/data/ecosystem";
 import { SectionHeading } from "@/app/_components/section-heading";
 import { FormatsCatalogClient } from "./formats-catalog-client";
@@ -20,25 +23,27 @@ export default async function FormatsPage() {
 
   return (
     <main className="flex-1 bg-background">
-      <section className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <p className="text-xs font-semibold tracking-wider text-primary uppercase">
-            {dict.formats.eyebrow}
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            {dict.formats.title}
-          </h1>
-          <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            {dict.formats.subtitle}
-          </p>
-        </div>
-      </section>
+      <JsonLd
+        data={generateBreadcrumbJsonLd({
+          homeLabel: dict.nav.breadcrumbHome,
+          pageLabel: dict.formats.metaTitle,
+          pathname: "/formats",
+        })}
+      />
+      <PageHero
+        title={dict.formats.title}
+        subtitle={dict.formats.subtitle}
+        illustration={<FormatsScene className="w-full" />}
+      />
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <FormatsCatalogClient
           formats={AD_FORMATS}
           labels={{
             all: dict.formats.filterAll,
+            allPlatforms: dict.formats.filterAllPlatforms,
+            categoryGroup: dict.formats.filterCategoryLabel,
+            platformGroup: dict.formats.filterPlatformLabel,
             core: dict.formats.filterCore,
             marketplace: dict.formats.filterMarketplace,
             appPromo: dict.formats.filterAppPromo,

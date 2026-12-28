@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Frogo URL Ads — URL-Based Interstitial Ads SDK & Zero Tracking",
-    "description": "Official product portal and developer hub for Frogo URL Ads on Android, iOS, and Unity. Zero tracking, security-hardened, and 15 native affiliate card variants."
+    "title": "Frogo URL Ads: Interstitial Ads SDK for Android, iOS & Unity",
+    "description": "Open source URL-based interstitial ads SDK for Android, iOS, and Unity. Use your own URLs, with zero tracking and 15 native affiliate card variants."
   },
   "common": {
     "brandName": "Frogo URL Ads",
@@ -32,14 +32,15 @@
     "privacy": "Privacy",
     "menu": "Menu",
     "closeMenu": "Close menu",
-    "primaryLabel": "Primary navigation"
+    "primaryLabel": "Primary navigation",
+    "breadcrumbHome": "Home"
   },
   "home": {
     "eyebrow": "Open Source SDK · Apache 2.0 · v1.0.0",
     "title": "Monetize with your own URLs. Zero tracking.",
-    "subtitle": "Frogo URL Ads is a security-hardened interstitial ads SDK for Android, iOS, and Unity. Render hardened web pages, direct images, 15 native affiliate card variants, and TikTok videos via TikTok's official Embed Player — with no third-party ad server.",
+    "subtitle": "An interstitial ads SDK for Android, iOS, and Unity. Show web pages, images, affiliate cards, or TikTok videos from your own URL list, with no third-party ad server.",
     "primaryCta": "Get Started",
-    "secondaryCta": "Explore Docs",
+    "secondaryCta": "See Ad Formats",
     "trustItems": {
       "zeroTrackingTitle": "Zero Tracking",
       "zeroTrackingDesc": "No AD_ID, IDFA, or telemetry endpoints",
@@ -50,45 +51,42 @@
       "licenseTitle": "Apache 2.0",
       "licenseDesc": "Open, lightweight, zero vendor lock-in"
     },
-    "howItWorksEyebrow": "Integration Flow",
-    "howItWorksTitle": "Ship in three simple steps",
+    "howItWorksTitle": "Ship in three steps",
     "howItWorksSubtitle": "A familiar AdMob-like lifecycle makes integration straightforward on every platform.",
     "steps": {
-      "step1Num": "01",
       "step1Title": "Install the SDK",
       "step1Desc": "Add via JitPack (Android), Swift Package Manager (iOS), or UPM Git URL (Unity).",
-      "step2Num": "02",
       "step2Title": "Supply Your URLs",
       "step2Desc": "Use static lists, Shopee/TikTok RFC-4180 CSV exports, Remote Config, or your own API.",
-      "step3Num": "03",
       "step3Title": "Preload & Show",
       "step3Desc": "Call load(), check isReady, show at natural pauses, and call destroy() on teardown."
     },
-    "formatsEyebrow": "Ad Formats",
     "formatsTitle": "One SDK for web, image, affiliate & creator ads",
     "formatsSubtitle": "Every format runs with strict HTTPS sanitization, 0–5s close countdown, and built-in frequency caps.",
     "formatsCta": "Browse all formats & variants",
-    "platformsEyebrow": "Developer Hub",
     "platformsTitle": "Pick the SDK for your platform",
     "platformsSubtitle": "Three dedicated repositories with API parity, interactive GitHub Pages docs, and production-ready code.",
-    "quickStartEyebrow": "Quick Start",
     "quickStartTitle": "Copy-ready integration snippets",
     "quickStartSubtitle": "Switch tabs to inspect real installation and initialization code from each repository.",
-    "privacyEyebrow": "Security & Privacy",
     "privacyTitle": "Built for security reviews and store compliance",
     "privacySubtitle": "HTTPS-only by default, dot-boundary domain rules, zero unsafe JS bridges, and transparent Play Data Safety & App Store Privacy notes.",
     "privacyCta": "Read full privacy guide",
-    "faqEyebrow": "FAQ",
     "faqTitle": "Frequently asked questions",
     "finalCtaTitle": "Ready to integrate Frogo URL Ads?",
     "finalCtaSubtitle": "Open the developer hub or jump straight into the Android, iOS, and Unity repositories.",
     "finalCtaPrimary": "Open Developer Hub",
-    "finalCtaSecondary": "View on GitHub"
+    "finalCtaSecondary": "View on GitHub",
+    "heroAlt": "Illustration of the Frogo frog catching a URL with its tongue, next to a phone showing that URL as an interstitial ad.",
+    "privacyPoints": [
+      "HTTPS-only by default (allowHttp = false)",
+      "No AD_ID, IDFA/ATT, or telemetry to Frogobox",
+      "No @JavascriptInterface or WKScriptMessageHandler",
+      "The commission column in affiliate CSVs is dropped automatically"
+    ]
   },
   "docs": {
     "metaTitle": "Developer Hub & Documentation",
     "metaDescription": "Frogo URL Ads developer hub for Android, iOS, and Unity: installation, Quick Start, configuration, 15 card variants, and production best practices.",
-    "eyebrow": "Developer Hub",
     "title": "Frogo URL Ads Documentation",
     "subtitle": "Cross-platform quick start guides, security configuration reference, and direct links to each SDK's official GitHub Pages portal.",
     "jumpLinksTitle": "On this page",
@@ -120,12 +118,16 @@
     "colDont": "DON'T",
     "colPlatform": "Platform",
     "colOgFetch": "OG Prefetch",
-    "colNotes": "Notes"
+    "colNotes": "Notes",
+    "installHeading": "1. Dependency / Installation",
+    "initHeading": "2. Initialize & Show an Interstitial",
+    "colEnum": "Enum (Android / iOS / Unity)",
+    "yes": "Yes",
+    "no": "No"
   },
   "formats": {
     "metaTitle": "Ad Formats & Card Variants",
     "metaDescription": "Explore Frogo URL Ads formats: Hardened Web Page, Direct Image, 15 native affiliate card variants, Google Play Promo, and TikTok Embed Player.",
-    "eyebrow": "Format Catalog",
     "title": "Ad Formats & 15 Native Card Variants",
     "subtitle": "Filter by category or platform to find the best format for your app and campaigns.",
     "filterAll": "All Formats",
@@ -137,12 +139,14 @@
     "supportedOn": "Supported on:",
     "variantsHeading": "3 Card Variant Families",
     "editorialLabel": "Editorial (3)",
-    "playableLabel": "Playable Mini-Games (2)"
+    "playableLabel": "Playable Mini-Games (2)",
+    "filterCategoryLabel": "Filter by ad format category",
+    "filterPlatformLabel": "Filter by platform",
+    "filterAllPlatforms": "All Platforms"
   },
   "platforms": {
     "metaTitle": "SDK Platform Comparison",
     "metaDescription": "Compare Frogo URL Ads capabilities across Android (Kotlin), iOS (Swift), and Unity (C#): minimum targets, rendering engines, fallbacks, and privacy.",
-    "eyebrow": "Cross-Platform Ecosystem",
     "title": "Android, iOS, and Unity",
     "subtitle": "Every platform shares consistent API ergonomics, strict URL sanitization, and zero-tracking defaults.",
     "matrixTitle": "Capability Comparison Matrix",
@@ -157,7 +161,6 @@
   "privacy": {
     "metaTitle": "Privacy, Security & Data Safety",
     "metaDescription": "URL sanitization, WebView/WKWebView hardening, zero-tracking design, and Google Play Data Safety & App Store Privacy guides for Frogo URL Ads.",
-    "eyebrow": "Security & Privacy",
     "title": "Zero tracking by architecture",
     "subtitle": "Frogo URL Ads ships with zero telemetry endpoints, no Advertising ID access, and hardened rendering across web and media layers.",
     "pillarsTitle": "Four Security Pillars",

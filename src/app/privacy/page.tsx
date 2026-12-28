@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { getCurrentDictionary } from "@/lib/i18n-server";
-import { generatePageSeo } from "@/lib/seo";
+import { generateBreadcrumbJsonLd, generatePageSeo } from "@/lib/seo";
+import { JsonLd } from "@/app/_components/json-ld";
+import { PageHero } from "@/app/_components/page-hero";
+import { PrivacyScene } from "@/app/_components/illustrations/scenes";
 import { PRIVACY_MATRIX_ROWS, SDK_PLATFORMS } from "@/data/ecosystem";
 import { ExternalLink } from "@/app/_components/external-link";
 import {
   ExternalLinkIcon,
   PlatformIcon,
-  ShieldCheckIcon,
 } from "@/app/_components/platform-icons";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -43,38 +45,33 @@ export default async function PrivacyPage() {
 
   return (
     <main className="flex-1 bg-background">
-      <section className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-soft px-3 py-1 text-xs font-semibold text-emerald-foreground">
-            <ShieldCheckIcon className="h-3.5 w-3.5" />
-            {dict.privacy.eyebrow}
-          </span>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            {dict.privacy.title}
-          </h1>
-          <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            {dict.privacy.subtitle}
-          </p>
-        </div>
-      </section>
+      <JsonLd
+        data={generateBreadcrumbJsonLd({
+          homeLabel: dict.nav.breadcrumbHome,
+          pageLabel: dict.privacy.metaTitle,
+          pathname: "/privacy",
+        })}
+      />
+      <PageHero
+        title={dict.privacy.title}
+        subtitle={dict.privacy.subtitle}
+        illustration={<PrivacyScene className="w-full" />}
+      />
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <h2 className="text-2xl font-bold tracking-tight text-foreground">
           {dict.privacy.pillarsTitle}
         </h2>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <div className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
           {pillars.map((pillar) => (
             <article
               key={pillar.title}
-              className="rounded-2xl border border-border bg-card p-6"
+              className="border-t-2 border-primary pt-5"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-soft text-emerald-foreground">
-                <ShieldCheckIcon className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 text-lg font-semibold text-foreground">
+              <h3 className="font-display text-xl font-bold text-foreground">
                 {pillar.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-base leading-relaxed text-muted-foreground">
                 {pillar.desc}
               </p>
             </article>

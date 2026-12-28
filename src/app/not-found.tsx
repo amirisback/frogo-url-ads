@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LostScene } from "./_components/illustrations/scenes";
 import { getCurrentDictionary } from "@/lib/i18n-server";
 
 export default async function NotFound() {
@@ -6,11 +7,9 @@ export default async function NotFound() {
 
   return (
     <main className="flex flex-1 flex-col items-center justify-center bg-background px-6 py-24 text-foreground">
-      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 text-center shadow-xs">
-        <p className="font-mono text-sm font-semibold tracking-widest text-primary uppercase">
-          404
-        </p>
-        <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+      <div className="w-full max-w-lg text-center">
+        <LostScene className="w-full rounded-3xl bg-pond" />
+        <h1 className="mt-8 font-display text-3xl font-bold tracking-tight sm:text-4xl">
           {dict.error.notFound}
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">

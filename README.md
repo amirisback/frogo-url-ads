@@ -1,232 +1,187 @@
-# 🚀 Init Next.js App — Amir App
+# Frogo URL Ads — Portal Produk & Developer Hub
 
-Selamat datang di **Amir App**, template Next.js 16 modern berbasis **React 19**, **Tailwind CSS v4.3**, dan **TypeScript 6 (Strict Mode)** dengan dukungan Progressive Web App (PWA), fallback error boundaries, healthcheck API, validasi environment, serta i18n native berbasis cookie tanpa URL prefix.
+Portal produk dan pusat dokumentasi resmi untuk **Frogo URL Ads**, SDK iklan interstitial berbasis URL tanpa pelacakan (_zero tracking_) dan _security-hardened_ untuk **Android (Kotlin)**, **iOS (Swift)**, dan **Unity (C#)**.
 
-Repositori ini dioptimalkan menggunakan **Bun** sebagai runtime & package manager, **ESLint v10**, **Prettier**, **Vitest + Bun Test**, **Playwright**, **Docker**, serta dilengkapi **ID Security Suite** & **Proxy Security Guards**.
+Situs ini dibangun menggunakan **Next.js 16.5 (App Router, Static Export)**, **React 19.3**, **Tailwind CSS v4.3**, dan **TypeScript 6 (Strict Mode)**, lalu di-deploy secara otomatis ke **GitHub Pages**.
 
----
-
-## 📊 Arsitektur Pengamanan ID (ID Security Suite)
-
-Berikut adalah visualisasi alur pemrosesan data pada dua fitur keamanan utama (Sqids & AES-256-GCM) yang terintegrasi di dalam template ini:
-
-```mermaid
-graph TD
-    Input[("Input ID / Teks")] --> Decision{"Pilih Metode Keamanan"}
-
-    %% Obfuscation Path (Sqids)
-    Decision -- "Penyamaran ID (Sqids)" --> SqidsBlock["lib/obfuscator.ts (Sqids)"]
-    SqidsBlock --> |"Encode (Positive Integer)"| ObfHash["Obfuscated Hash (misal: o7vL39)"]
-    ObfHash --> |"Deobfuscate"| SqidsBlock
-
-    %% Encryption Path (AES)
-    Decision -- "Enkripsi Kriptografis (AES-256-GCM)" --> ServerAction["app/demo-encryption/actions.ts (use server)"]
-    ServerAction --> |"Membaca ENCRYPTION_KEY"| AESGCM["lib/crypto.ts (AES-256-GCM)"]
-    AESGCM --> |"Encrypt & Sign"| EncToken["Base64 URL-Safe Encrypted Token"]
-    EncToken --> |"Decrypt & Verify"| AESGCM
-
-    %% UI Presentation
-    ObfHash --> UI["Demo Interface / URL SearchParams"]
-    EncToken --> UI
-
-    style Decision fill:#1a1a1a,stroke:#333,stroke-width:2px,color:#fff
-    style SqidsBlock fill:#312e81,stroke:#4338ca,color:#fff
-    style AESGCM fill:#064e3b,stroke:#047857,color:#fff
-    style ServerAction fill:#0f172a,stroke:#1e293b,color:#fff
-```
+- **Website Resmi**: https://amirisback.github.io/frogo-url-ads/
+- **Repository Portal**: https://github.com/amirisback/frogo-url-ads
+- **Lisensi**: Apache License 2.0
 
 ---
 
-## ✨ Fitur Utama
+## Ekosistem SDK Resmi
 
-1. **Next.js 16.5 (App Router) & React 19.3**: _Server Components by default_, dilengkapi fallback route lengkap (`not-found.tsx`, `error.tsx`, `global-error.tsx`, `loading.tsx`).
-2. **Tailwind CSS v4.3 & Theming**: Styling berbasis CSS variables (`@theme inline`) dengan `ThemeSwitcher` (`next-themes`) untuk Light, Dark, dan System mode.
-3. **Serwist PWA v9.6**: Service worker _offline-first_ (`sw.ts`), Web App Manifest (`manifest.ts`), serta ikon PNG (`192x192`, `512x512`) dan SVG.
-4. **Cookie-Based Native i18n**: Lokalisasi berbasis cookie `NEXT_LOCALE` tanpa prefix URL `[lang]`, mendukung Bahasa Indonesia (`id`, default) dan Inggris (`en`).
-5. **Security & Observability**:
-   - **Security Headers & CSP**: Terkonfigurasi di `next.config.ts`.
-   - **Proxy Middleware Guards**: Proteksi probe path sensitif, scanner bot filter, dan in-memory tiered rate limiter di `src/proxy.ts`.
-   - **ID Security Suite**: Obfuscation integer (`Sqids`) dan enkripsi server-only terautentikasi (`AES-256-GCM`).
-   - **Startup Env Validation & Healthcheck**: Validasi `.env` otomatis saat startup (`src/instrumentation.ts` + `src/lib/env.ts`) serta endpoint `GET /api/health`.
-6. **Testing, Formatting & CI**:
-   - Unit & integration tests via **Bun Test + Vitest**, workflow test (`e2e/`), dan real-browser E2E via **Playwright** (`playwright/`).
-   - **Prettier**, **ESLint**, `tsc --noEmit`, dan pipeline GitHub Actions (`.github/workflows/ci.yml`).
-   - Multi-stage **Dockerfile** siap deploy dengan built-in `HEALTHCHECK`.
+| Platform    | Bahasa & Target              | Distribusi                      | Repository                                                                   | Dokumentasi                                                         |
+| ----------- | ---------------------------- | ------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| **Android** | Kotlin / Java (`minSdk 24+`) | JitPack (AAR)                   | [frogo-url-ads-android](https://github.com/amirisback/frogo-url-ads-android) | [GitHub Pages](https://amirisback.github.io/frogo-url-ads-android/) |
+| **iOS**     | Swift 5.9+ (`iOS 15.0+`)     | Swift Package Manager           | [frogo-url-ads-ios](https://github.com/amirisback/frogo-url-ads-ios)         | [GitHub Pages](https://amirisback.github.io/frogo-url-ads-ios/)     |
+| **Unity**   | C# (`Unity 2021.3+`)         | Unity Package Manager (Git URL) | [frogo-url-ads-unity](https://github.com/amirisback/frogo-url-ads-unity)     | [GitHub Pages](https://amirisback.github.io/frogo-url-ads-unity/)   |
+
+> **Catatan**: Frogo URL Ads bukan produk resmi Google atau Google AdMob, dan bukan SDK tersertifikasi Google Play Families.
 
 ---
 
-## 📁 Struktur Folder Utama
+## Halaman & Fitur Portal
 
-```
-Init-nextjs/
-├── .github/workflows/             # Pipeline CI GitHub Actions (Typecheck, Format, Lint, Test, Build)
-├── cli/                           # CLI helper lokal (bun run cli)
-├── e2e/                           # Integration workflow test suite (bun test:e2e)
-├── playwright/                    # Real-browser E2E suite (bun run test:browser)
-├── public/                        # Aset statis & ikon PWA (PNG & SVG)
-├── prompt_ai/                     # Prompt AI & panduan instruksi
-├── src/                           # 📂 Semua Source Code Utama
-│   ├── app/                       # Next.js App Router
-│   │   ├── _components/           # Komponen UI app-wide (LanguageSwitcher, ThemeSwitcher, ErrorFallback)
-│   │   ├── api/health/route.ts    # Endpoint healthcheck (GET /api/health)
-│   │   ├── demo-encryption/       # Halaman demo Sqids & AES-256-GCM (hapus saat produksi)
-│   │   ├── error.tsx              # Route-segment error boundary
+| Route         | Deskripsi                                                                                                                                                                                      |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`           | Halaman utama produk: ringkasan fitur, alur integrasi 3 langkah, cuplikan Quick Start lintas platform, sorotan privasi, dan FAQ.                                                               |
+| `/formats/`   | Katalog format iklan dengan filter kategori (Web Page, Direct Image, Marketplace, App Promo, Social & Video) dan matriks 15 varian kartu native (9 editorial + 6 playable mini-games).         |
+| `/platforms/` | Perbandingan teknis Android, iOS, dan Unity (target minimum, distribusi, rendering engine, fallback, dan privasi).                                                                             |
+| `/docs/`      | Developer Hub: tautan dokumentasi SDK, instalasi & Quick Start siap salin, ringkasan `UrlAdsConfig`, 12 platform afiliasi yang terdeteksi otomatis, dan praktik terbaik produksi (Do / Don't). |
+| `/privacy/`   | Empat pilar keamanan (HTTPS-only default, dot-boundary allowlist, hardened web rendering, no scraping) serta ringkasan Google Play Data Safety & App Store Privacy.                            |
+
+### Kapabilitas Teknis Portal
+
+- **Static Export (`output: "export"`)**: Seluruh halaman dirender menjadi HTML statis di `out/` lengkap dengan `trailingSlash: true` dan `images.unoptimized: true` untuk kompatibilitas GitHub Pages.
+- **Dukungan Subpath (`NEXT_PUBLIC_BASE_PATH`)**: Helper `withBasePath()` di `src/lib/site.ts` memastikan aset di `public/` dan manifest PWA akurat saat di-host pada subpath `/frogo-url-ads`.
+- **SEO & Structured Data**: Generator metadata, `robots.ts`, `sitemap.ts`, serta JSON-LD (`Organization`, `WebSite`, `SoftwareSuite`) di `src/lib/seo.ts`.
+- **PWA Manifest & Metadata**: `manifest.ts`, ikon PNG/SVG (`192x192`, `512x512`), dan tema adaptif light/dark (`next-themes`).
+- **Build-Time i18n**: Dictionary Bahasa Indonesia (`id`, default) dan Inggris (`en`) diselesaikan saat build melalui `NEXT_PUBLIC_DEFAULT_LOCALE` agar aman untuk static export.
+- **Testing & CI**: Unit test dengan **Bun Test**, workflow E2E (`e2e/`), browser E2E dengan **Playwright** (`playwright/`), serta pipeline GitHub Actions untuk CI PR dan deployment GitHub Pages.
+
+---
+
+## Struktur Folder
+
+```text
+frogo-url-ads/
+├── .github/workflows/
+│   ├── ci.yml                       # CI PR (typecheck, format:check, lint, test, build)
+│   └── pages.yml                    # Build static export & deploy ke GitHub Pages
+├── cli/                             # CLI helper lokal (bun run cli)
+├── e2e/                             # Integration workflow test suite
+├── playwright/                      # Real-browser E2E suite (Playwright)
+├── public/                          # Aset statis, ikon PWA, dan .nojekyll
+├── prompt_ai/                       # Spesifikasi prompt & rencana portal
+├── src/
+│   ├── app/
+│   │   ├── _components/             # Komponen UI bersama (header, footer, cards, tabs, switcher)
+│   │   ├── docs/                    # Halaman Developer Hub & Dokumentasi
+│   │   ├── formats/                 # Halaman Katalog Format Iklan & 15 Varian Kartu
+│   │   ├── platforms/               # Halaman Perbandingan Platform SDK
+│   │   ├── privacy/                 # Halaman Privasi, Keamanan & Data Safety
+│   │   ├── error.tsx                # Route-segment error boundary
 │   │   ├── favicon.ico
-│   │   ├── global-error.tsx       # Root document error boundary
-│   │   ├── globals.css            # Pengaturan CSS & Tema Tailwind v4
-│   │   ├── layout.tsx             # Root Layout (ThemeProvider, Metadata SEO, JSON-LD)
-│   │   ├── loading.tsx            # Streaming Suspense fallback skeleton
-│   │   ├── manifest.ts            # Web App Manifest PWA
-│   │   ├── not-found.tsx          # Custom 404 page (i18n)
-│   │   ├── page.tsx               # Halaman Utama (Homepage i18n)
-│   │   ├── providers.tsx          # Provider Wrapper (next-themes ThemeProvider)
-│   │   ├── robots.ts              # Generator robots.txt
-│   │   ├── sitemap.ts             # Generator sitemap.xml
-│   │   └── sw.ts                  # Service Worker (Serwist)
-│   ├── dictionaries/              # Berkas Terjemahan Bahasa (id.json, en.json)
-│   ├── i18n/                      # Konfigurasi locale & tipe Locale
-│   ├── lib/                       # Utilitas & unit tests (__tests__/)
-│   │   ├── crypto.ts              # Enkripsi & Dekripsi AES-256-GCM (Server-Only)
-│   │   ├── dictionaries.ts        # Dictionary loader (Server-Only)
-│   │   ├── env.ts                 # Validasi runtime environment variables (Server-Only)
-│   │   ├── i18n-actions.ts        # Server Action pengubah cookie NEXT_LOCALE
-│   │   ├── i18n-server.ts         # Helper locale & dictionary (Server-Only)
-│   │   ├── obfuscator.ts          # Penyamaran & Pemulihan ID (Sqids)
-│   │   ├── rate-limiter.ts        # Sliding-window IP rate limiter
-│   │   ├── security-guards.ts     # Probe & scanner bot detector
-│   │   └── seo.ts                 # Utilitas JSON-LD & SEO Metadata
-│   ├── instrumentation.ts         # Hook validasi environment saat startup Node.js
-│   └── proxy.ts                   # Proxy middleware keamanan & rate limiting
-├── .dockerignore                  # Pengecualian build Docker
-├── .env                           # File environment tunggal (dev placeholder)
-├── .prettierrc                    # Konfigurasi Prettier
-├── AGENTS.md                      # Aturan AI Agent (Next.js & Skills)
-├── Dockerfile                     # Multi-stage production container
-├── GUIDELINE.md                   # 📌 Panduan arsitektur & standar coding proyek
-├── bunfig.toml                    # Konfigurasi Bun test runner
-├── eslint.config.mjs              # Konfigurasi ESLint v10
-├── next.config.ts                 # Konfigurasi Next.js & security headers
-├── package.json                   # Dependensi & skrip proyek
-├── playwright.config.ts           # Konfigurasi Playwright E2E
-├── test-setup.ts                  # Mock setup untuk test runner
-└── tsconfig.json                  # Konfigurasi TypeScript Strict
+│   │   ├── global-error.tsx         # Root document error boundary
+│   │   ├── globals.css              # Design tokens & Tailwind CSS v4
+│   │   ├── layout.tsx               # Root layout (ThemeProvider, SEO, JSON-LD)
+│   │   ├── loading.tsx              # Loading fallback skeleton
+│   │   ├── manifest.ts              # Web App Manifest PWA (force-static)
+│   │   ├── not-found.tsx            # Halaman 404
+│   │   ├── page.tsx                 # Halaman utama portal
+│   │   ├── providers.tsx            # Wrapper ThemeProvider (next-themes)
+│   │   ├── robots.ts                # Generator robots.txt
+│   │   ├── sitemap.ts               # Generator sitemap.xml
+│   │   └── sw.ts                    # Source service worker (Serwist)
+│   ├── data/
+│   │   └── ecosystem.ts             # Data terverifikasi SDK Android, iOS, Unity, format & FAQ
+│   ├── dictionaries/
+│   │   ├── en.json                  # Terjemahan Inggris
+│   │   └── id.json                  # Terjemahan Indonesia (default)
+│   ├── i18n/
+│   │   └── config.ts                # Daftar locale & tipe Locale
+│   └── lib/
+│       ├── __tests__/               # Unit tests (ecosystem, seo, i18n, env, dll.)
+│       ├── crypto.ts                # Utilitas enkripsi AES-256-GCM (warisan template)
+│       ├── dictionaries.ts          # Dictionary loader
+│       ├── env.ts                   # Validasi environment variables
+│       ├── i18n-server.ts           # Static-export safe locale resolver
+│       ├── obfuscator.ts            # Utilitas obfuscation ID Sqids (warisan template)
+│       ├── rate-limiter.ts          # Utilitas rate limiter in-memory (warisan template)
+│       ├── security-guards.ts       # Utilitas deteksi probe/scanner (warisan template)
+│       ├── seo.ts                   # Helper metadata SEO & JSON-LD
+│       └── site.ts                  # Helper SITE_URL, BASE_PATH, dan withBasePath()
+├── .env                             # Konfigurasi environment tunggal
+├── AGENTS.md                        # Aturan AI agent proyek
+├── GUIDELINE.md                     # Panduan coding & arsitektur proyek
+├── LICENSE                          # Apache License 2.0
+├── bunfig.toml                      # Konfigurasi Bun test runner
+├── eslint.config.mjs                # Konfigurasi ESLint v10
+├── next.config.ts                   # Konfigurasi Next.js Static Export
+├── package.json                     # Dependensi & skrip proyek
+├── playwright.config.ts             # Konfigurasi Playwright
+├── test-setup.ts                    # Mock setup test runner
+└── tsconfig.json                    # Konfigurasi TypeScript Strict
 ```
 
 ---
 
-## 🛠️ Panduan Pengembangan
+## Panduan Pengembangan Lokal
 
 ### Prasyarat
 
-Pastikan **Bun** (≥ 1.3) terpasang di sistem lokal Anda.
+- **Bun** (disarankan versi `1.4.4` atau terbaru sesuai `packageManager` di `package.json`).
 
-### 1. Pemasangan Dependensi
+### Instalasi Dependensi
 
 ```bash
 bun install
 ```
 
-Untuk menjalankan real-browser E2E pertama kali, pasang browser Chromium Playwright:
+Untuk menjalankan E2E browser dengan Playwright pertama kali:
 
 ```bash
 bunx playwright install chromium
 ```
 
-### 2. Mode Pengembangan
+### Menjalankan Development Server
 
 ```bash
 bun run dev
 ```
 
-Buka [http://localhost:3000](http://localhost:3000) di browser Anda.
+Buka [http://localhost:3000](http://localhost:3000) di browser.
 
-### 3. Verifikasi Kode & Testing
-
-```bash
-bun run typecheck      # TypeScript type checking
-bun run format:check   # Cek konsistensi format Prettier
-bun run format         # Auto-format dengan Prettier
-bun run lint           # Jalankan ESLint
-bun test               # Jalankan seluruh unit & integration tests
-bun run test:e2e       # Jalankan E2E workflow tests
-bun run build          # Build production bundle & Serwist SW
-bun run test:browser   # Jalankan Playwright browser E2E (butuh build)
-```
-
-### 4. Menjalankan dengan Docker
+### Perintah Verifikasi & Build
 
 ```bash
-docker build -t amir-app .
-docker run -p 3000:3000 -e ENCRYPTION_KEY="<32-byte-secret>" amir-app
+bun run typecheck      # Pemeriksaan tipe TypeScript
+bun run format:check   # Cek format kode Prettier
+bun run format         # Auto-format kode dengan Prettier
+bun run lint           # Pemeriksaan ESLint
+bun test               # Jalankan unit tests
+bun run test:e2e       # Jalankan workflow test suite (e2e/)
+bun run build          # Build static export ke folder out/
+bun run test:browser   # Jalankan Playwright E2E (membutuhkan build)
 ```
 
 ---
 
-## 🌐 Panduan Penggunaan i18n (Internationalization)
+## Deployment GitHub Pages
 
-Pengaturan bahasa menggunakan cookie `NEXT_LOCALE` tanpa mengubah URL path.
+Deployment dikelola oleh workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) yang otomatis berjalan pada setiap push ke branch `master` atau manual via `workflow_dispatch`:
 
-### Di Server Component:
+1. `bun install --frozen-lockfile`
+2. `bun run typecheck`
+3. `bun test`
+4. `bun run build` dengan:
+   - `NEXT_PUBLIC_APP_URL=https://amirisback.github.io/frogo-url-ads`
+   - `NEXT_PUBLIC_BASE_PATH=/frogo-url-ads`
+5. Memastikan `out/.nojekyll` tersedia agar aset `_next/` tidak diabaikan GitHub Pages.
+6. Upload dan deploy `./out` ke environment `github-pages`.
 
-```typescript
-import { getCurrentDictionary } from "@/lib/i18n-server";
-
-export default async function Page() {
-  const { locale, dict } = await getCurrentDictionary();
-
-  return <h1>{dict.home.title}</h1>;
-}
-```
-
-### Di Client Component:
-
-Gunakan komponen `LanguageSwitcher` dari `@/app/_components/language-switcher`:
-
-```tsx
-import { LanguageSwitcher } from "@/app/_components/language-switcher";
-import type { Locale } from "@/i18n/config";
-
-export function Header({ locale }: { locale: Locale }) {
-  return <LanguageSwitcher currentLocale={locale} />;
-}
-```
+Pull request ke branch `master` diverifikasi melalui [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (`typecheck`, `format:check`, `lint`, `test`, dan `build`).
 
 ---
 
-## 🔒 Panduan Penggunaan ID Security Suite
+## Environment Variables
 
-### 1. Penyamaran ID (Sqids)
+Proyek ini menggunakan satu file `.env` tunggal tanpa file `.env` tambahan (`.env.local`, `.env.development`, `.env.production`, maupun `.env.example`).
 
-Mengubah integer ID database (seperti `10543`) menjadi hash pendek ramah URL:
+Variabel utama yang digunakan portal:
 
-```typescript
-import { obfuscateId, deobfuscateId } from "@/lib/obfuscator";
+- `NEXT_PUBLIC_APP_URL`: URL publik situs untuk SEO metadata, `robots.txt`, dan `sitemap.xml` (default: `https://amirisback.github.io/frogo-url-ads`).
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: Token verifikasi Google Search Console (metode "HTML tag"); kosongkan bila belum dipakai.
+- `NEXT_PUBLIC_BASE_PATH`: Prefix subpath untuk hosting GitHub Pages (contoh: `/frogo-url-ads`, kosong untuk root domain).
+- `NEXT_PUBLIC_DEFAULT_LOCALE`: Bahasa default saat static export di-build (`id` atau `en`; default `id`).
+- `NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_APP_VERSION`, `NEXT_PUBLIC_ENABLE_PWA`, `NEXT_PUBLIC_SITE_TITLE`, `NEXT_PUBLIC_SITE_DESCRIPTION`: Metadata & flag konfigurasi aplikasi.
 
-const hash = obfuscateId(10543);
-const originalId = deobfuscateId(hash);
-```
-
-### 2. Enkripsi Kriptografis (AES-256-GCM)
-
-Enkripsi terautentikasi berbasis server (`"server-only"`):
-
-```typescript
-import { encrypt, decrypt } from "@/lib/crypto";
-
-const token = encrypt("user-1234-uuid-secret");
-const plainText = decrypt(token); // null jika token dimanipulasi
-```
+> **Catatan**: Variabel `ENCRYPTION_KEY`, `SQIDS_ALPHABET`, `NEXT_PUBLIC_API_BASE_URL`, dan `NEXT_PUBLIC_API_TIMEOUT` masih terdaftar untuk utilitas warisan template dan unit test di `src/lib/`. Jangan commit nilai secret produksi ke repository.
 
 ---
 
-## 🚀 Konfigurasi Environment Variables
+## Lisensi
 
-Proyek ini menggunakan **1 berkas `.env` tunggal** tanpa berkas `.env` tambahan (`.env.local`, `.env.development`, `.env.production`, maupun `.env.example`). Rahasia server ditulis **tanpa** prefix `NEXT_PUBLIC_`.
-
-> **Peringatan Produksi:** Nilai `ENCRYPTION_KEY` bawaan di `.env` hanya placeholder development. Saat mengisi key produksi secara lokal, hindari commit secret dengan menjalankan `git update-index --skip-worktree .env` atau inject environment variables langsung melalui platform deployment / CI secret manager.
-
-### Variabel Utama:
-
-- `NEXT_PUBLIC_APP_URL`: URL utama aplikasi (digunakan untuk metadata SEO, sitemap, dan robots).
-- `ENCRYPTION_KEY`: Kunci rahasia berukuran **tepat 32 byte UTF-8** (256-bit) untuk AES-256-GCM.
-- `SQIDS_ALPHABET`: Alfabet kustom minimal 3 karakter unik untuk mengacak hash Sqids.
+Proyek ini dilisensikan di bawah **Apache License 2.0**. Lihat file [LICENSE](LICENSE) untuk detail lengkap.

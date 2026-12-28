@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { seoConfig } from "@/lib/seo";
+import { absoluteUrl, ogImageUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
@@ -12,12 +12,13 @@ const STATIC_ROUTES = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-25T00:00:00.000Z");
+  const lastModified = new Date("2026-12-28T00:00:00.000Z");
 
   return STATIC_ROUTES.map((route) => ({
-    url: `${seoConfig.siteUrl}${route.path}`,
+    url: absoluteUrl(route.path),
     lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
+    images: [ogImageUrl(route.path)],
   }));
 }

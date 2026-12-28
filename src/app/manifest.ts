@@ -10,9 +10,10 @@ export default function manifest(): MetadataRoute.Manifest {
     description:
       "SDK iklan interstitial berbasis URL tanpa pelacakan untuk Android, iOS, dan Unity.",
     start_url: withBasePath("/"),
+    lang: "id",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#1a73e8",
+    background_color: "#fbfdfb",
+    theme_color: "#0d4a3b",
     icons: [
       {
         src: withBasePath("/icon-192x192.png"),

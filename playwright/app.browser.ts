@@ -29,6 +29,6 @@ test.describe("Frogo URL Ads Portal Browser E2E", () => {
     const response = await page.goto("/route-does-not-exist-404/");
     expect(response?.status()).toBe(404);
     await expect(page.locator("h1")).toBeVisible();
-    await expect(page.locator('a[href="/"]')).toBeVisible();
+    await expect(page.getByRole("main").locator('a[href="/"]')).toBeVisible();
   });
 });
