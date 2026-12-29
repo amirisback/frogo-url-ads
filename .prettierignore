@@ -11,3 +11,6 @@ bun.lock
 tsconfig.tsbuildinfo
 next-env.d.ts
 prompt_ai/
+
+# Search Console checks this file byte for byte
+public/google*.html
