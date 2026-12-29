@@ -13,6 +13,16 @@ test.describe("Frogo URL Ads Portal Browser E2E", () => {
     await expect(page.getByText("import FrogoUrlAds")).toBeVisible();
   });
 
+  test("homepage promo video and poster are served", async ({ page }) => {
+    await page.goto("/");
+    const video = page.locator("video");
+    await expect(video).toBeVisible();
+    const src = await video.getAttribute("src");
+    expect((await page.request.get(src ?? "")).status()).toBe(200);
+    const poster = await video.getAttribute("poster");
+    expect((await page.request.get(poster ?? "")).status()).toBe(200);
+  });
+
   test("docs, formats, platforms, and privacy routes render cleanly", async ({
     page,
   }) => {

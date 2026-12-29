@@ -51,6 +51,9 @@
       "licenseTitle": "Apache 2.0",
       "licenseDesc": "Terbuka, ringan, dan bebas vendor lock-in"
     },
+    "videoTitle": "Dari URL jadi iklan dalam 29 detik",
+    "videoSubtitle": "Lihat katak Frogo mengubah sebuah URL menjadi iklan interstitial, lengkap dengan pilihan format, privasi, dan tiga platform yang didukung.",
+    "videoLabel": "Video promosi Frogo URL Ads",
     "howItWorksTitle": "Mulai dalam tiga langkah",
     "howItWorksSubtitle": "Lifecycle familiar ala AdMob memudahkan migrasi dari integrasi interstitial yang sudah Anda kenal.",
     "steps": {

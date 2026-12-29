@@ -51,6 +51,9 @@
       "licenseTitle": "Apache 2.0",
       "licenseDesc": "Open, lightweight, zero vendor lock-in"
     },
+    "videoTitle": "From URL to ad in 29 seconds",
+    "videoSubtitle": "Watch the Frogo frog turn a URL into an interstitial ad, with the formats, privacy, and three platforms it supports. On-screen text is in Indonesian.",
+    "videoLabel": "Frogo URL Ads promo video",
     "howItWorksTitle": "Ship in three steps",
     "howItWorksSubtitle": "A familiar AdMob-like lifecycle makes integration straightforward on every platform.",
     "steps": {

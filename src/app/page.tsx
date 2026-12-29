@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentDictionary } from "@/lib/i18n-server";
 import { generatePageSeo } from "@/lib/seo";
+import { withBasePath } from "@/lib/site";
 import {
   AD_FORMATS,
   FAQ_ITEMS,
@@ -113,6 +114,27 @@ export default async function HomePage() {
             </div>
           ))}
         </dl>
+      </section>
+
+      {/* Promo video */}
+      <section className="bg-surface py-16 sm:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+          <SectionHeading
+            title={dict.home.videoTitle}
+            subtitle={dict.home.videoSubtitle}
+          />
+          <video
+            controls
+            playsInline
+            preload="none"
+            width={720}
+            height={1280}
+            poster={withBasePath("/video/promo-poster.jpg")}
+            src={withBasePath("/video/promo.mp4")}
+            aria-label={dict.home.videoLabel}
+            className="mx-auto h-auto w-full max-w-80 rounded-3xl bg-pond focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          />
+        </div>
       </section>
 
       {/* How it works */}
